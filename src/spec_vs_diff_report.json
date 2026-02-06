@@ -1,0 +1,88 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T09:32:36.581Z",
+  "summary": "Diff adds a frontend-only multi-step experience (landing → quiz → excitement gate → proposal → celebration) with hearts background, quiz logic, proposal Yes/No scaling, and a confetti overlay on acceptance. However, several requirements that demand exact on-screen copy and quiz correct-answer confetti are not fully met, and unrequested Internet Identity/auth-related hooks were added.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Landing CTA button label must be exactly “Let’s Go 💕→” (curly apostrophe).",
+      "reason": "Implementation uses a straight apostrophe (\"Let's\"), so the required exact label is not met.",
+      "evidence": [
+        "frontend/src/components/experience/LandingScreen.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "On selecting the correct quiz answer, play a heart/confetti celebration animation and then advance.",
+      "reason": "Correct answers trigger HeartBurst only; no confetti animation is shown/triggered during quiz correctness feedback (ConfettiOverlay is only enabled when accepting the proposal).",
+      "evidence": [
+        "frontend/src/components/experience/QuizScreen.tsx",
+        "frontend/src/App.tsx",
+        "frontend/src/components/experience/ConfettiOverlay.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Excitement screen heading text must be exactly: “What’s your excitement level? 😆” (curly apostrophe).",
+      "reason": "Implementation uses a straight apostrophe (\"What's\"), not the exact required text.",
+      "evidence": [
+        "frontend/src/components/experience/ExcitementScreen.tsx"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Final celebration text must match exactly: “YAYYYYY THAT’S RIGHT MY BOIIII MWAAAHH COME GIMME A HUG NOW CUTAAYYY <3”.",
+      "reason": "Implementation uses \"THAT'S\" (straight apostrophe) instead of “THAT’S” (curly apostrophe), so the exact required text is not met.",
+      "evidence": [
+        "frontend/src/components/experience/CelebrationScreen.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity / authentication-related hooks and React provider wiring (AuthClient-based identity, actor creation keyed on identity).",
+      "reason": "BuildRequest explicitly states no login/authentication flow is required or added and mentions not editing/using immutable Internet Identity/actor hooks; the diff introduces/uses these hooks/providers in the app bootstrap.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Backend Motoko actor stub added (empty actor).",
+      "reason": "The requested experience is frontend-only and does not require backend changes/services; adding an empty backend actor is not requested by any REQ.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.76,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/experience/BackgroundFrame.tsx",
+    "frontend/src/components/experience/CelebrationScreen.tsx",
+    "frontend/src/components/experience/ConfettiOverlay.tsx",
+    "frontend/src/components/experience/ExcitementScreen.tsx",
+    "frontend/src/components/experience/HeartBurst.tsx",
+    "frontend/src/components/experience/HeartsBackground.tsx",
+    "frontend/src/components/experience/LandingScreen.tsx",
+    "frontend/src/components/experience/ProposalScreen.tsx",
+    "frontend/src/components/experience/QuizOptionButton.tsx",
+    "frontend/src/components/experience/QuizScreen.tsx",
+    "frontend/src/components/experience/SparkleText.tsx",
+    "frontend/src/content/quizQuestions.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

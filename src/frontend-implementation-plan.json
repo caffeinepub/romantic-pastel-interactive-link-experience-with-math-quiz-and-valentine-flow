@@ -1,0 +1,372 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Romantic pastel Valentine mini-flow (single-page) with maths quiz",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a mobile-first single-page, shareable multi-step flow (landing → 5-question quiz → excitement gate → proposal → celebration) using client-side state with no login.",
+      "acceptanceCriteria": [
+        "Opening the app shows the landing screen without authentication.",
+        "User can complete the flow in order from landing → quiz → excitement gate → proposal → celebration.",
+        "Refreshing the page does not break the app (user can restart the experience from the beginning at minimum).",
+        "Layout is mobile-first and works well on small screens (e.g., 360px width)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page React app shell that renders the multi-step experience via client-side state (step enum + question index), with a simple restart path on refresh (start at landing) and mobile-first layout."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and Tailwind layer overrides needed to support the mobile-first single-page experience, including base background behavior and consistent typography."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Build the Landing screen UI with pastel background, floating hearts, teddy couple GIF, sparkly animated greeting text, and the exact CTA button advancing to the quiz.",
+      "acceptanceCriteria": [
+        "Landing screen shows pastel background + floating hearts + centered teddy couple GIF.",
+        "Greeting text matches exactly and has visible sparkly/animated effect.",
+        "CTA button text matches exactly; clicking it takes user to Q1 of the quiz."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/experience/LandingScreen.tsx",
+          "operation": "create",
+          "description": "Create the landing screen view: uses the pastel background, persistent floating hearts animation layer, renders the teddy GIF from frontend/public/assets/generated/teddy-landing.dim_600x600.gif, animates the exact text “HIEEEEE MY BABYYY HEHE 💖🥰” with a sparkly effect, and exposes an onStart callback for the exact button label “Let’s Go 💕→”."
+        },
+        {
+          "path": "frontend/src/components/experience/HeartsBackground.tsx",
+          "operation": "create",
+          "description": "Implement a reusable floating-hearts background layer that can be shared across screens (landing/quiz/celebration). Use the generated asset frontend/public/assets/generated/hearts-pack.dim_512x512.png for heart visuals."
+        },
+        {
+          "path": "frontend/src/components/experience/SparkleText.tsx",
+          "operation": "create",
+          "description": "Create a small text component to render sparkly/animated text treatment used on the landing greeting (and optionally reused elsewhere) without introducing extra routes."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire LandingScreen into the app flow as the first step and advance to quiz question 1 when the CTA is clicked."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement the 5-slide maths MCQ quiz UI with one question per slide, rounded kid-style card, four rounded options (A–D), smooth transitions, persistent hearts background, and a “n/5” progress indicator.",
+      "acceptanceCriteria": [
+        "Quiz displays exactly one question at a time with four options.",
+        "Progress indicator updates correctly from 1/5 through 5/5.",
+        "Transitions between questions are smooth (not abrupt page reloads).",
+        "Hearts background remains visible across all quiz questions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/experience/QuizScreen.tsx",
+          "operation": "create",
+          "description": "Create the quiz screen that renders exactly one question at a time inside a colorful rounded card, shows a progress label like “1/5”, “2/5”, etc., and supports smooth animated transitions between questions while keeping HeartsBackground visible."
+        },
+        {
+          "path": "frontend/src/components/experience/QuizOptionButton.tsx",
+          "operation": "create",
+          "description": "Create a rounded, kid-style option button component (A–D) with tap/click micro-interactions and visual feedback states used by the quiz screen."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire QuizScreen into the app flow step after landing and provide the state transitions needed to move between questions (client-side only)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Hardcode the exact 5 quiz questions/options (including symbols − × ÷) and correct answers (B, C, B, D, B).",
+      "acceptanceCriteria": [
+        "All question text and option text match exactly (including math symbols like −, ×, ÷).",
+        "Correct options are B, C, B, D, B respectively."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/quizQuestions.ts",
+          "operation": "create",
+          "description": "Create a typed quiz content module containing exactly the 5 provided questions, four options per question labeled A–D, and the correct answer keys (B, C, B, D, B), preserving the exact symbols −, ×, ÷."
+        },
+        {
+          "path": "frontend/src/components/experience/QuizScreen.tsx",
+          "operation": "modify",
+          "description": "Update QuizScreen to source its questions/options/correct answers exclusively from frontend/src/content/quizQuestions.ts to ensure exact text and ordering."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Enforce correct-answer-to-advance quiz logic with confetti/heart celebration on correct answers and playful try-again feedback on wrong answers.",
+      "acceptanceCriteria": [
+        "Selecting a correct answer triggers a visible heart/confetti animation.",
+        "User cannot advance to the next question without choosing the correct answer.",
+        "Wrong answers do not advance progress and show clear retry feedback."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/experience/ConfettiOverlay.tsx",
+          "operation": "create",
+          "description": "Create a lightweight confetti overlay animation component that can be triggered on demand and uses the generated sprite asset frontend/public/assets/generated/confetti-pack.dim_512x512.png."
+        },
+        {
+          "path": "frontend/src/components/experience/QuizScreen.tsx",
+          "operation": "modify",
+          "description": "Implement quiz interaction rules: block advancing until the correct option is chosen; on wrong selection show a cute “try again” message and allow reselection; on correct selection trigger ConfettiOverlay (and/or additional heart burst) then advance after a brief delay."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Show distinct teddy couple GIFs per quiz slide and ensure landing/excitement/celebration screens use their specified GIF assets.",
+      "acceptanceCriteria": [
+        "Q1–Q5 each show a distinct teddy couple GIF (not the same file reused).",
+        "Landing screen shows a teddy couple GIF.",
+        "Excitement/proposal/celebration screens show the appropriate hugging/couple GIFs as specified in the flow."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/experience/QuizScreen.tsx",
+          "operation": "modify",
+          "description": "Render a per-question teddy GIF alongside the question content by mapping Q1–Q5 to frontend/public/assets/generated/teddy-quiz-1.dim_600x600.gif through frontend/public/assets/generated/teddy-quiz-5.dim_600x600.gif (distinct assets per slide)."
+        },
+        {
+          "path": "frontend/src/components/experience/LandingScreen.tsx",
+          "operation": "modify",
+          "description": "Ensure the landing screen uses frontend/public/assets/generated/teddy-landing.dim_600x600.gif and keeps it centered in the layout."
+        },
+        {
+          "path": "frontend/src/components/experience/ExcitementScreen.tsx",
+          "operation": "create",
+          "description": "Create the excitement gate screen and render the hugging teddy GIF from frontend/public/assets/generated/teddy-excitement.dim_700x700.gif."
+        },
+        {
+          "path": "frontend/src/components/experience/CelebrationScreen.tsx",
+          "operation": "create",
+          "description": "Create the final celebration screen and render the hugging teddy GIF from frontend/public/assets/generated/teddy-celebration.dim_700x700.gif."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add the excitement level gate after the quiz with exact text/options and teasing retry behavior until ♾️% is selected.",
+      "acceptanceCriteria": [
+        "Excitement screen appears only after Q5 is answered correctly.",
+        "All five options are present with exact labels.",
+        "Choosing 0/50/100/1000 shows the exact teasing message and does not advance.",
+        "Choosing ♾️% advances to the proposal screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/experience/ExcitementScreen.tsx",
+          "operation": "modify",
+          "description": "Implement the excitement prompt exactly “What’s your excitement level? 😆” with clickable options exactly “0%”, “50%”, “100%”, “1000%”, “♾️%”; show the exact teasing message “Hehe nope 😜 Try again!” unless ♾️% is selected; advance only on ♾️%."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the quiz completion transition to show ExcitementScreen only after all 5 questions have been answered correctly, and wire ExcitementScreen success to advance to the proposal step."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create the Valentine proposal screen with huge glowing reveal text and exploding hearts effect plus exact Yes/No button labels.",
+      "acceptanceCriteria": [
+        "Proposal text matches exactly, including “D²”.",
+        "Hearts/exploding hearts effect is visible on reveal.",
+        "Both buttons are present with exact labels."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/experience/ProposalScreen.tsx",
+          "operation": "create",
+          "description": "Create the proposal screen with a dramatic reveal animation showing exactly “WILL YOU BE MY VALENTINE MY D²?” in large glowing romantic text, with an exploding-hearts visual effect on reveal, and two buttons labeled exactly “Yes 💖” and “No 😈”."
+        },
+        {
+          "path": "frontend/src/components/experience/HeartBurst.tsx",
+          "operation": "create",
+          "description": "Create a small visual effect component for an exploding/hearts burst used when revealing the proposal text (reusing the hearts asset frontend/public/assets/generated/hearts-pack.dim_512x512.png)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ProposalScreen as the step following the excitement gate success (♾️%)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement proposal interactions where “No 😈” progressively enlarges “Yes 💖” and shrinks “No 😈” with a playful prompt, until Yes dominates; clicking Yes transitions to celebration.",
+      "acceptanceCriteria": [
+        "Each click on “No 😈” increases the size of “Yes 💖” and decreases the size of “No 😈”.",
+        "A playful prompt is shown after clicking “No 😈” (must include the example text or a very close variant with the same meaning and emoji).",
+        "After enough “No 😈” clicks, “Yes 💖” visually dominates and “No 😈” is almost gone but still present/clickable unless intentionally hidden at the extreme end.",
+        "Clicking “Yes 💖” transitions to the celebration screen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/experience/ProposalScreen.tsx",
+          "operation": "modify",
+          "description": "Add interaction state: each “No 😈” click increases the “Yes 💖” button scale and decreases the “No 😈” button scale, and shows a playful prompt such as “Are you sureee? 🥺”; clicking “Yes 💖” triggers the animated transition to the celebration step."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ProposalScreen’s onYes action to transition to the final celebration step with a smooth animation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create the final celebration screen with floating hearts + confetti, a hugging teddy GIF, and the exact big pink text, with smooth transition from proposal.",
+      "acceptanceCriteria": [
+        "Celebration screen shows floating hearts + confetti simultaneously.",
+        "A hugging teddy bear couple GIF is displayed.",
+        "Final text matches exactly (including <3) and is styled as big pink text.",
+        "Transition from proposal to celebration is animated/smooth."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/experience/CelebrationScreen.tsx",
+          "operation": "modify",
+          "description": "Implement the celebration UI: keep HeartsBackground visible, trigger ConfettiOverlay, render frontend/public/assets/generated/teddy-celebration.dim_700x700.gif, and display the exact big pink text “YAYYYYY THAT’S RIGHT MY BOIIII MWAAAHH COME GIMME A HUG NOW CUTAAYYY <3”."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the proposal → celebration transition is smooth by coordinating step change animations (client-side only, no reload)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Apply a cohesive cute romantic pastel theme (not predominantly blue/purple) with consistent rounded styling, soft shadows, and playful micro-interactions across all screens.",
+      "acceptanceCriteria": [
+        "Theme feels consistent across all screens (cards/buttons/text treatments match).",
+        "Primary look is pastel romantic and not predominantly blue/purple.",
+        "Buttons/cards are rounded with soft, cute styling and micro-interactions on tap/click."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define a cohesive pastel-romantic theme via CSS variables and base styles (avoiding a blue/purple primary), including consistent rounded corners, soft shadows, and shared micro-interactions for buttons/cards across screens."
+        },
+        {
+          "path": "frontend/src/components/experience/ui.ts",
+          "operation": "create",
+          "description": "Create small shared style helpers (className constants and/or tiny wrapper components) to keep consistent rounded, soft-shadow, pastel UI treatments across all screens without editing anything under frontend/src/components/ui."
+        },
+        {
+          "path": "frontend/src/components/experience/LandingScreen.tsx",
+          "operation": "modify",
+          "description": "Align landing screen typography, spacing, and button micro-interactions with the shared romantic pastel theme and rounded styling."
+        },
+        {
+          "path": "frontend/src/components/experience/QuizScreen.tsx",
+          "operation": "modify",
+          "description": "Align quiz card and option controls to the shared romantic pastel theme (rounded, soft shadows, playful tap animations), keeping the hearts background visible."
+        },
+        {
+          "path": "frontend/src/components/experience/ExcitementScreen.tsx",
+          "operation": "modify",
+          "description": "Align excitement screen controls to the same theme and micro-interactions used elsewhere for a consistent flow."
+        },
+        {
+          "path": "frontend/src/components/experience/ProposalScreen.tsx",
+          "operation": "modify",
+          "description": "Align proposal screen text glow, buttons, and interaction feedback to the same theme (rounded, soft shadows, playful micro-interactions)."
+        },
+        {
+          "path": "frontend/src/components/experience/CelebrationScreen.tsx",
+          "operation": "modify",
+          "description": "Align celebration screen layout and text styling to the same theme (big pink text, rounded containers where applicable, consistent spacing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add and reference required static assets under frontend/public/assets/generated (no backend image serving).",
+      "acceptanceCriteria": [
+        "All newly created GIF/image assets are present in frontend/public/assets/generated.",
+        "Frontend renders assets via static paths (no backend calls for images)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/pastel-bg.dim_1440x2560.png",
+          "operation": "create",
+          "description": "Add the generated static asset file pastel-bg.dim_1440x2560.png to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/hearts-pack.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static asset file hearts-pack.dim_512x512.png to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/teddy-landing.dim_600x600.gif",
+          "operation": "create",
+          "description": "Add the generated static asset file teddy-landing.dim_600x600.gif to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/teddy-quiz-1.dim_600x600.gif",
+          "operation": "create",
+          "description": "Add the generated static asset file teddy-quiz-1.dim_600x600.gif to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/teddy-quiz-2.dim_600x600.gif",
+          "operation": "create",
+          "description": "Add the generated static asset file teddy-quiz-2.dim_600x600.gif to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/teddy-quiz-3.dim_600x600.gif",
+          "operation": "create",
+          "description": "Add the generated static asset file teddy-quiz-3.dim_600x600.gif to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/teddy-quiz-4.dim_600x600.gif",
+          "operation": "create",
+          "description": "Add the generated static asset file teddy-quiz-4.dim_600x600.gif to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/teddy-quiz-5.dim_600x600.gif",
+          "operation": "create",
+          "description": "Add the generated static asset file teddy-quiz-5.dim_600x600.gif to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/teddy-excitement.dim_700x700.gif",
+          "operation": "create",
+          "description": "Add the generated static asset file teddy-excitement.dim_700x700.gif to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/teddy-celebration.dim_700x700.gif",
+          "operation": "create",
+          "description": "Add the generated static asset file teddy-celebration.dim_700x700.gif to the public generated assets folder."
+        },
+        {
+          "path": "frontend/public/assets/generated/confetti-pack.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static asset file confetti-pack.dim_512x512.png to the public generated assets folder."
+        },
+        {
+          "path": "frontend/src/components/experience/BackgroundFrame.tsx",
+          "operation": "create",
+          "description": "Create a shared layout wrapper that applies the pastel background image (frontend/public/assets/generated/pastel-bg.dim_1440x2560.png) and hosts overlays like HeartsBackground and ConfettiOverlay so assets are referenced directly from the frontend (no backend calls)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all experience steps with BackgroundFrame so the generated assets (background/hearts/confetti/GIFs) are used consistently via static frontend paths."
+        }
+      ]
+    }
+  ]
+}

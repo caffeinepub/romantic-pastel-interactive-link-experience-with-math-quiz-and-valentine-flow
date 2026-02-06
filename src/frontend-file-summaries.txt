@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application component managing the multi-step romantic Valentine's flow with state transitions between landing, quiz, excitement, proposal, and celebration screens.",
+  "frontend/src/components/experience/BackgroundFrame.tsx": "Wrapper component that provides the pastel background image, floating hearts animation, and optional confetti overlay for all screens.",
+  "frontend/src/components/experience/HeartsBackground.tsx": "Animated floating hearts background effect using randomly positioned and timed heart sprites that float upward continuously.",
+  "frontend/src/components/experience/ConfettiOverlay.tsx": "Confetti celebration effect with falling animated particles triggered during celebration moments.",
+  "frontend/src/components/experience/LandingScreen.tsx": "Initial landing screen displaying teddy bear GIF, sparkly animated greeting text, and \"Let's Go\" call-to-action button.",
+  "frontend/src/components/experience/SparkleText.tsx": "Reusable text component with sparkle and glow animation effects for romantic emphasis.",
+  "frontend/src/components/experience/QuizScreen.tsx": "Interactive math quiz component displaying one question at a time with four options, progress indicator, and celebration animations on correct answers.",
+  "frontend/src/components/experience/QuizOptionButton.tsx": "Styled quiz option button with visual feedback states for selection, correct answers, and incorrect attempts.",
+  "frontend/src/components/experience/HeartBurst.tsx": "Explosive heart animation effect that radiates hearts outward from center, triggered on correct quiz answers.",
+  "frontend/src/components/experience/ExcitementScreen.tsx": "Excitement level selection screen with teasing retry behavior until the infinity option is selected.",
+  "frontend/src/components/experience/ProposalScreen.tsx": "Valentine's proposal screen with dramatic text reveal, exploding hearts, and playful Yes/No button interactions where No shrinks and Yes grows.",
+  "frontend/src/components/experience/CelebrationScreen.tsx": "Final celebration screen with teddy bear GIF, confetti, floating hearts, and big pink congratulatory text.",
+  "frontend/src/content/quizQuestions.ts": "Quiz data structure containing all five math questions with their options and correct answers (B, C, B, D, B).",
+  "frontend/src/index.css": "Global styles with romantic pastel pink OKLCH color theme, custom animations (float, sparkle, glow, shake, burst), and cute UI component classes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with romantic color tokens, custom border radii, cute shadow utilities, and custom font family.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as no backend queries are needed for this frontend-only experience."
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mobile-first shareable romantic interactive web link experience: pastel floating-hearts landing screen with animated text and CTA, then a 5-question kid-style math MCQ quiz with progress and per-slide teddy bear couple GIFs, followed by gated excitement selection, a Valentine proposal screen with playful Yes/No behavior, and a final celebration screen with hearts/confetti and GIFs. No login required; smooth animations and micro-interactions throughout.",
+  "architectural_notes": [
+    "Implement as a client-side, shareable single-page web experience with multiple UI states (landing → quiz slides → excitement gate → proposal → celebration).",
+    "Plan for animated background effects (floating hearts, sparkles, confetti) and smooth page transitions optimized for mobile performance.",
+    "Include/host multiple teddy bear couple/hugging GIF assets (one per slide/screen) and ensure they are lightweight for fast loading."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Soft pastel background with subtle gradient and faint heart bokeh (pastel-bg.dim_1440x2560.png)\n- Floating heart icon set in multiple pastel colors with transparent background (hearts-pack.dim_512x512.png)\n- Romantic teddy bear couple, cute illustration style, animated GIF (teddy-landing.dim_600x600.gif)\n- Romantic teddy bear couple, cute illustration style, animated GIF (teddy-quiz-1.dim_600x600.gif)\n- Romantic teddy bear couple, cute illustration style, animated GIF (teddy-quiz-2.dim_600x600.gif)\n- Romantic teddy bear couple, cute illustration style, animated GIF (teddy-quiz-3.dim_600x600.gif)\n- Romantic teddy bear couple, cute illustration style, animated GIF (teddy-quiz-4.dim_600x600.gif)\n- Romantic teddy bear couple, cute illustration style, animated GIF (teddy-quiz-5.dim_600x600.gif)\n- Teddy bear couple hugging, cute illustration style, animated GIF (teddy-excitement.dim_700x700.gif)\n- Teddy bear couple hugging, cute illustration style, animated GIF (teddy-celebration.dim_700x700.gif)\n- Confetti particle sprites on transparent background (confetti-pack.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-mobile-first-single-page-shareable-experience-with-a-multi-step-flow-1-landing-screen-2-5-question-kid-style-maths-mcq-quiz-one-question-per-page-3-excitement-level-gate-screen-4-valentine-proposal-screen-with-playful-yes-no-behavior-5-final-celebration-screen-implement-navigation-as-client-side-state-or-client-side-routes-so-the-whole-experience-is-accessible-by-opening-the-link-with-no-login-required",
+      "title": "Create a mobile-first, single-page shareable experience with a multi-step flow: (1) Landing screen, (2) 5-question kid-style maths MCQ quiz (one question per page), (3) Excitement level gate screen, (4) Valentine proposal screen with playful Yes/No behavior, (5) Final celebration screen. Implement navigation as client-side state (or client-side routes) so the whole experience is accessible by opening the link with no login required.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-landing-screen-ui-soft-pastel-background-with-floating-hearts-animation-a-centered-cute-romantic-teddy-bear-couple-gif-animated-sparkly-text-exactly-hieeeee-my-babyyy-hehe-and-a-large-rounded-primary-button-labeled-exactly-let-s-go-clicking-the-button-advances-to-the-quiz",
+      "title": "Implement the Landing screen UI: soft pastel background with floating hearts animation, a centered cute romantic teddy bear couple GIF, animated sparkly text exactly: “HIEEEEE MY BABYYY HEHE 💖🥰”, and a large rounded primary button labeled exactly: “Let’s Go 💕→”. Clicking the button advances to the quiz.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-maths-mcq-quiz-experience-as-5-separate-slides-pages-with-smooth-transitions-between-questions-each-question-is-shown-inside-a-colorful-kid-style-rounded-card-ui-with-four-rounded-answer-options-a-d-a-floating-hearts-background-persists-during-the-quiz-show-a-progress-indicator-in-the-format-1-5-2-5-etc",
+      "title": "Build the maths MCQ quiz experience as 5 separate slides/pages with smooth transitions between questions. Each question is shown inside a colorful kid-style rounded card UI with four rounded answer options (A–D). A floating hearts background persists during the quiz. Show a progress indicator in the format “1/5”, “2/5”, etc.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-exactly-these-5-questions-and-correct-answers-in-the-quiz-q1-what-is-2-3-a-4-b-5-c-6-d-23-correct-b-q2-what-is-10-4-a-5-b-7-c-6-d-14-correct-c-q3-what-is-5-2-a-7-b-10-c-12-d-52-correct-b-q4-what-is-12-3-a-6-b-3-c-5-d-4-correct-d-q5-which-number-is-bigger-a-9-b-12-c-5-d-10-correct-b",
+      "title": "Use exactly these 5 questions and correct answers in the quiz:\n- Q1. What is 2 + 3? A. 4 B. 5 C. 6 D. 23 (correct: B)\n- Q2. What is 10 − 4? A. 5 B. 7 C. 6 D. 14 (correct: C)\n- Q3. What is 5 × 2? A. 7 B. 10 C. 12 D. 52 (correct: B)\n- Q4. What is 12 ÷ 3? A. 6 B. 3 C. 5 D. 4 (correct: D)\n- Q5. Which number is bigger? A. 9 B. 12 C. 5 D. 10 (correct: B)",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-quiz-behavior-and-feedback-require-each-question-to-be-answered-correctly-to-proceed-to-the-next-question-when-the-user-selects-the-correct-option-play-a-heart-confetti-celebration-animation-and-then-advance-to-the-next-question-when-the-user-selects-an-incorrect-option-show-a-cute-playful-try-again-feedback-no-progress-and-allow-re-selection-until-correct",
+      "title": "Quiz behavior and feedback: require each question to be answered correctly to proceed to the next question. When the user selects the correct option, play a heart/confetti celebration animation and then advance to the next question. When the user selects an incorrect option, show a cute playful “try again” feedback (no progress) and allow re-selection until correct.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-a-different-romantic-teddy-bear-couple-gif-on-each-quiz-slide-q1-q5-also-ensure-the-landing-screen-has-its-own-teddy-bear-couple-gif-and-later-screens-use-their-specified-hugging-gifs-separate-assets-as-needed",
+      "title": "Display a different romantic teddy bear couple GIF on each quiz slide (Q1–Q5). Also ensure the landing screen has its own teddy bear couple GIF and later screens use their specified hugging GIFs (separate assets as needed).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-the-quiz-is-completed-all-5-answered-correctly-show-the-excitement-level-screen-with-a-teddy-bear-hugging-gif-and-the-text-exactly-what-s-your-excitement-level-provide-clickable-options-exactly-0-50-100-1000-if-the-user-selects-any-option-except-show-the-teasing-message-exactly-hehe-nope-try-again-and-keep-them-on-the-same-screen-until-is-selected",
+      "title": "After the quiz is completed (all 5 answered correctly), show the excitement level screen with a teddy bear hugging GIF and the text exactly: “What’s your excitement level? 😆”. Provide clickable options exactly: “0%”, “50%”, “100%”, “1000%”, “♾️%”. If the user selects any option except “♾️%”, show the teasing message exactly: “Hehe nope 😜 Try again!” and keep them on the same screen until “♾️%” is selected.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-valentine-proposal-screen-dramatically-reveal-the-text-exactly-will-you-be-my-valentine-my-d-in-huge-glowing-romantic-letters-with-exploding-hearts-effects-show-two-buttons-labeled-exactly-yes-and-no",
+      "title": "Implement the Valentine proposal screen: dramatically reveal the text exactly “WILL YOU BE MY VALENTINE MY D²?” in huge glowing romantic letters with exploding hearts effects. Show two buttons labeled exactly “Yes 💖” and “No 😈”.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-proposal-screen-interactions-if-no-is-clicked-make-the-yes-button-grow-larger-and-the-no-button-shrink-smaller-and-show-a-playful-prompt-text-like-are-you-sureee-repeat-this-behavior-on-each-no-click-until-yes-fills-most-of-the-screen-and-no-nearly-disappears-if-yes-is-clicked-at-any-time-transition-to-the-final-celebration-screen",
+      "title": "Proposal screen interactions: if “No 😈” is clicked, make the “Yes 💖” button grow larger and the “No 😈” button shrink smaller, and show a playful prompt text like “Are you sureee? 🥺”. Repeat this behavior on each “No” click until “Yes” fills most of the screen and “No” nearly disappears. If “Yes 💖” is clicked at any time, transition to the final celebration screen.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-final-celebration-screen-with-lots-of-floating-hearts-and-confetti-a-teddy-bear-couple-hugging-gif-and-big-pink-text-exactly-yayyyyy-that-s-right-my-boiiii-mwaaahh-come-gimme-a-hug-now-cutaayyy-3-ensure-smooth-transition-into-this-page-from-the-proposal-screen",
+      "title": "Implement the final celebration screen with lots of floating hearts and confetti, a teddy bear couple hugging GIF, and big pink text exactly: “YAYYYYY THAT’S RIGHT MY BOIIII MWAAAHH COME GIMME A HUG NOW CUTAAYYY <3”. Ensure smooth transition into this page from the proposal screen.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-cute-romantic-pastel-visual-theme-across-all-screens-colors-typography-spacing-and-ui-components-avoiding-a-blue-purple-primary-palette-ensure-consistent-rounded-styling-soft-shadows-and-playful-micro-interactions-hover-tap-animations-throughout",
+      "title": "Apply a cohesive, cute romantic pastel visual theme across all screens (colors, typography, spacing, and UI components), avoiding a blue/purple primary palette. Ensure consistent rounded styling, soft shadows, and playful micro-interactions (hover/tap animations) throughout.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-static-assets-gifs-and-any-decorative-heart-confetti-visuals-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend-do-not-serve-assets-from-the-backend",
+      "title": "Add the required static assets (GIFs and any decorative heart/confetti visuals) under frontend/public/assets/generated and reference them directly from the frontend (do not serve assets from the backend).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build landing screen with pastel background, floating hearts, center teddy bear couple GIF, sparkly animated greeting text, and rounded 'Let’s Go 💕→' button",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement 5-question kid-style maths MCQ quiz (one question per page) with cute rounded card UI, smooth transitions, floating hearts background, progress indicator (1/5 etc.), and heart/confetti animation on correct answers",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add unique romantic teddy bear couple GIF per quiz slide/screen",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "After all answers correct, show excitement level screen with options (0%, 50%, 100%, 1000%, ♾️%) and tease/retry loop until ♾️% is selected",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Valentine proposal screen with dramatic glowing text and exploding hearts; Yes/No buttons where clicking No shrinks No and enlarges Yes with playful prompts until Yes dominates",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Final celebration page on Yes click with lots of floating hearts, confetti, teddy bear hugging GIF, and specified big pink text",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Ensure experience is mobile-first, pastel romantic aesthetic, smooth animations, playful micro-interactions, no login required, and shareable as a link",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Romantic pastel interactive link experience with math quiz and Valentine flow",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
